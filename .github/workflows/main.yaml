@@ -20,11 +20,11 @@ jobs:
     name: Quality
     runs-on: ubuntu-26.04
     steps:
-      - uses: canonical/identity-credentials-workflows/.github/actions/prepare@v3.2.0
+      - uses: canonical/identity-credentials-workflows/.github/actions/prepare@v3.3.0
         with:
-          workflows-ref: v3.1.3
+          workflows-ref: v3.3.0
 
-      - uses: canonical/identity-credentials-workflows/.github/actions/setup-toolchains@v3.2.0
+      - uses: canonical/identity-credentials-workflows/.github/actions/setup-toolchains@v3.3.0
         with:
           toolchains: python
 
@@ -34,18 +34,18 @@ jobs:
       - name: Fetch charmcraft libs
         run: charmcraft fetch-libs
 
-      - uses: canonical/identity-credentials-workflows/.github/actions/code-quality@v3.2.0
+      - uses: canonical/identity-credentials-workflows/.github/actions/code-quality@v3.3.0
         with:
           python-enabled: "true"
 
-      - uses: canonical/identity-credentials-workflows/.github/actions/unit-test@v3.2.0
+      - uses: canonical/identity-credentials-workflows/.github/actions/unit-test@v3.3.0
         with:
           python-enabled: "true"
 
   build:
     needs:
       - quality
-    uses: canonical/identity-credentials-workflows/.github/workflows/charm-build.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-build.yaml@v3.3.0
     with:
       path: ""
       fetch-libs: true
@@ -53,7 +53,7 @@ jobs:
   build-arm:
     needs:
       - quality
-    uses: canonical/identity-credentials-workflows/.github/workflows/charm-build.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-build.yaml@v3.3.0
     with:
       path: ""
       arch: arm64
@@ -63,10 +63,14 @@ jobs:
   integration-test:
     needs:
       - build
-    uses: ./.github/workflows/integration-test.yaml
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-integration-test.yaml@v3.3.0
     with:
+      workflows-ref: v3.3.0
       artifacts-key: ${{ needs.build.outputs.artifacts-key }}
-      charm-paths: ${{ needs.build.outputs.charm-paths }}
+      substrate: k8s
+      bases: '["22.04", "24.04", "26.04"]'
+      juju-channels: '["3.6/stable", "4.0/stable"]'
+      juju-channels-allow-failure: '["4.0/stable"]'
 
   publish-charm-amd64:
     needs:
@@ -76,7 +80,7 @@ jobs:
     if: ${{ github.ref_name == 'main' || startsWith(github.ref_name, 'release-') }}
     permissions:
       contents: write
-    uses: canonical/identity-credentials-workflows/.github/workflows/charm-publish.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-publish.yaml@v3.3.0
     with:
       destination_channel: 4/edge
       artifacts-key: ${{ needs.build.outputs.artifacts-key }}
@@ -92,7 +96,7 @@ jobs:
     if: ${{ github.ref_name == 'main' || startsWith(github.ref_name, 'release-') }}
     permissions:
       contents: write
-    uses: canonical/identity-credentials-workflows/.github/workflows/charm-publish.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-publish.yaml@v3.3.0
     with:
       destination_channel: 4/edge
       artifacts-key: ${{ needs.build-arm.outputs.artifacts-key }}
