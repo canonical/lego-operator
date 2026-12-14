@@ -685,11 +685,12 @@ wheels = [
 
 [[package]]
 name = "pylego"
-version = "0.1.50"
+version = "0.1.53"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/6c/35/b562d36687cdcd5486e9172ba6e3300893c57efad210016ea9e03f060c36/pylego-0.1.50.tar.gz", hash = "sha256:08a9be7af19d0dce52b7737ed72d9290c28c6ddf6369cd1e161a787ec76a8da8", size = 115007, upload-time = "2026-11-17T14:00:02.298Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4c/80/5626035c2e3a8c45f4afcb2a57feb9ee7e4060f3de23b2b17073264020f6/pylego-0.1.53.tar.gz", hash = "sha256:84106216634e7c0343c420b6457e2c4831764b8c543e8465736c80d4df227be3", size = 113712, upload-time = "2026-12-14T12:51:10.083Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1e/83/2980e61e2a582aa82fd65490885701b9da97fa452dfab7049aa3b8816b00/pylego-0.1.50-py3-none-any.whl", hash = "sha256:264ccd9ecacbfba9cbeba78319eacc95074c9ae24b0626004a4610a5da81ab9e", size = 36576170, upload-time = "2026-11-17T14:00:00.063Z" },
+    { url = "https://files.pythonhosted.org/packages/8a/81/7b1f9fc2acbdd3ee2c0b1f45c655cb5d1f0c300a76cad000a765b05067a1/pylego-0.1.53-py3-none-manylinux_2_34_aarch64.whl", hash = "sha256:144ebc92c001e2e9d665dc91bdf7974723b212e319e7def8ae7dab1f0873c959", size = 33656546, upload-time = "2026-12-14T12:51:03.717Z" },
+    { url = "https://files.pythonhosted.org/packages/95/26/8129d0bb62fed206824fa72e9376046d90681842fb2b22f44712b05b2b2d/pylego-0.1.53-py3-none-manylinux_2_34_x86_64.whl", hash = "sha256:9ba4b0a84170d581536fb7deab72f2208dc6f15b52fd22e3e60211257339c7df", size = 36605826, upload-time = "2026-12-14T12:51:07.768Z" },
 ]
 
 [[package]]
