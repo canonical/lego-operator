@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.10"
 
 [[package]]
@@ -95,15 +95,15 @@ wheels = [
 
 [[package]]
 name = "charmlibs-interfaces-certificate-transfer"
-version = "1.1.0"
+version = "1.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ops" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/14/a7/3b221eb0afe89704c79ce1be6ce3975c64a93d0af5d427a7121fdff587ee/charmlibs_interfaces_certificate_transfer-1.1.0.tar.gz", hash = "sha256:eb12e6a802191116d45582f44a46488636b119a21add990c38f839b9ace6f7f0", size = 44863, upload-time = "2026-10-16T15:02:35.588Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/21/74/ae61871caa2f1d361e85089218e3a2ebd94328143ef671450196c8064b8f/charmlibs_interfaces_certificate_transfer-1.1.1.tar.gz", hash = "sha256:34e99aa291e1b4585d8fa12255af401f9a496835140064707c7d166e2540ffa0", size = 45810, upload-time = "2026-11-25T12:46:32.888Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/92/e7/d599686394b6a3d6518de69fb67c43cf19751517d566f526910b8ea0a0d3/charmlibs_interfaces_certificate_transfer-1.1.0-py3-none-any.whl", hash = "sha256:4f9e9c2eba4b0c8f7aabf0d2997a765f40188f0605bd334a76f81ccba7dd7f72", size = 9276, upload-time = "2026-10-16T15:02:34.16Z" },
+    { url = "https://files.pythonhosted.org/packages/59/d5/5ee8f11733372e2711dcb0d6468e0b46702793346c9e60b2bc96b1dbcf95/charmlibs_interfaces_certificate_transfer-1.1.1-py3-none-any.whl", hash = "sha256:fdd96e81f5af3d84e6b6612a098e5870dd7460ac3b286346047f44e2cbd76c36", size = 9369, upload-time = "2026-11-25T12:46:31.756Z" },
 ]
 
 [[package]]
@@ -347,7 +347,7 @@ name = "exceptiongroup"
 version = "1.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/50/79/66800aadf48771f6b62f7eb014e352e5d06856655206165d775e675a02c9/exceptiongroup-1.3.1.tar.gz", hash = "sha256:8b412432c6055b0b7d14c310000ae93352ed6754f70fa8f7c34141f91c4e3219", size = 30371, upload-time = "2025-11-21T23:01:54.787Z" }
 wheels = [
@@ -405,13 +405,13 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "charmlibs-interfaces-certificate-transfer", specifier = ">=1.1.0" },
+    { name = "charmlibs-interfaces-certificate-transfer", specifier = ">=1.1.1" },
     { name = "charmlibs-interfaces-tls-certificates", specifier = "~=1.13" },
     { name = "cosl" },
     { name = "cryptography" },
     { name = "ops" },
     { name = "pydantic", specifier = "==2.14.3" },
-    { name = "pylego", specifier = ">=0.1.50" },
+    { name = "pylego", specifier = ">=0.1.53" },
     { name = "rpds-py", specifier = "==0.30.0" },
 ]
 
